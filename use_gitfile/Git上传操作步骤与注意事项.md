@@ -55,6 +55,26 @@ git log --oneline --graph --decorate -12 --all
 
 ## 2. 日常上传标准流程
 
+### 2.0 一些常规操作
+-------------------------------------------
+1. 检查文件有无嵌套 .git 子目录:
+Test-Path "data_check\.git"
+
+2. 如有移除嵌套的 .git 子目录
+Remove-Item -Recurse -Force data_check\.git
+
+3. 若已误传，删除缓存：
+git rm --cached -f data_check
+
+4. 检查暂存区是否仍包含该文件
+git ls-files | Select-String "data_check"  <<--wingows
+git ls-files | grep "data_check"   <<--Linux
+
+5. 检查工作目录是否存在残留（含隐藏文件）
+ls -la data_check   # Linux/macOS/Git Bash
+Get-Item data_check -Force   # windows PowerShell
+-----------------------------------------------------------------------
+
 ### 2.1 查看改了什么
 
 ```powershell
@@ -69,18 +89,6 @@ git diff --staged
 git add path\to\file1
 git add path\to\dir
 ```
-
-不建议无脑使用：
-
-```powershell
-git add .
-```
-
-原因：
-
-- 容易把编译产物、模型、数据集、临时文件一起提交；
-- 大文件一旦进入历史，很难彻底删除；
-- 可能把本地私密配置（token、路径、账号）推到公开仓库。
 
 添加后确认：
 
