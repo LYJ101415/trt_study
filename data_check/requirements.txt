@@ -1,0 +1,22 @@
+# data_check 运行依赖
+#
+# 说明：
+# - 本项目按 FiftyOne 1.22.x 编写并验证。
+# - detect 任务最低依赖：fiftyone / numpy / opencv / pyyaml / Pillow
+# - segment 的实例多边形 IoU 需要 shapely；COCO RLE 预测需要 pycocotools
+# - Brain 可视化需要 scikit-learn；UMAP 可选，没有时会自动回退 PCA
+# - 只有用 --model 跑 YOLO 推理时才需要 ultralytics（它会带入 torch）
+
+fiftyone>=1.22,<1.23
+numpy>=1.23
+opencv-python>=4.8
+PyYAML>=6.0
+Pillow>=9.0
+matplotlib>=3.7
+scikit-learn>=1.3
+shapely>=2.0
+pycocotools>=2.0
+
+# ---- 可选依赖（按需取消注释）----
+# umap-learn>=0.5
+# ultralytics>=8.2
