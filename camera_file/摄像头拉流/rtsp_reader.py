@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-RTSP 拉流读取模块
+RTSP 拉流读取、验证模块
 
 功能:
     1. RtspCamera: 后台线程持续读流，只保留最新一帧，断线自动重连。
@@ -239,7 +239,7 @@ def main():
     parser.add_argument(
         "--save",
         # default=os.path.join(os.path.expanduser("~"), "rtsp_test_frame.jpg"),
-        default=r"D:\CV_FILE\camma_file\rtsp_test_frame.jpg",
+        default=r"D:\CV_FILE\camera_file\rtsp_test_frame.jpg",
         help="测试成功后保存一帧的路径",
     )
     args = parser.parse_args()
